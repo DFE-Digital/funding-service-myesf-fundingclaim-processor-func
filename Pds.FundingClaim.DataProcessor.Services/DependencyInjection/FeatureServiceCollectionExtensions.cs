@@ -57,7 +57,7 @@ namespace Pds.FundingClaim.DataProcessor.Services.DependencyInjection
 
             services.AddSingleton<IAuthenticationService, AuthenticationService>();
 
-            services.AddHttpClient<IHttpService, HttpService>().ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler());
+            services.AddHttpClient<IHttpService, HttpService>();
 
             services.AddSingleton<ISystemProvider, SystemProvider>();
 
