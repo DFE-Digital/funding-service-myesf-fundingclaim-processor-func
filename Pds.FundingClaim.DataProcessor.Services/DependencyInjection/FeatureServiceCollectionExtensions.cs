@@ -57,14 +57,8 @@ namespace Pds.FundingClaim.DataProcessor.Services.DependencyInjection
 
             services.AddSingleton<IAuthenticationService, AuthenticationService>();
 
-            services.AddHttpClient<IHttpService, HttpService>().ConfigurePrimaryHttpMessageHandler(service =>
-            {
-                var serviceConfig = service.GetService<IOptions<DataCollectionApiSettings>>().Value;
-                HttpClientHandler clientHandler = new HttpClientHandler();
-                clientHandler.ServerCertificateCustomValidationCallback = (sender, cert, chain, sslPolicyErrors) => { return true; };
+            services.AddHttpClient<IHttpService, HttpService>();
 
-                return clientHandler;
-            });
             services.AddSingleton<ISystemProvider, SystemProvider>();
 
             services.AddSingleton<IFundingClaimDataService, FundingClaimDataService>();
